@@ -90,11 +90,37 @@ def votes(kind: str) -> bool:
     return kind in (BOOLEAN, CHOICE)
 
 
+# Verdict words a boolean answer may lead with. The first word of the answer is
+# the verdict; the generator keeps only that word when extracting the answer.
+# Positive/negative pairs, so a new label set only needs adding here.
+VERDICT_PAIRS = (
+    ("yes", "no"),
+    ("true", "false"),
+    ("correct", "incorrect"),
+    ("supported", "refuted"),
+    ("entailed", "contradicted"),
+)
+POSITIVE_VERDICTS = frozenset(p for p, _ in VERDICT_PAIRS)
+NEGATIVE_VERDICTS = frozenset(n for _, n in VERDICT_PAIRS)
+LEAD_VERDICT = re.compile(
+    r"^\W*(" + "|".join(sorted(POSITIVE_VERDICTS | NEGATIVE_VERDICTS, key=len, reverse=True)) + r")\b",
+    re.I)
+
 ANSWER_FORMAT = {
     BOOLEAN: (
-        "Answer: Yes or No — the first word must be Yes or No, followed by one short reason. "
-        "Answer No only if the evidence contradicts it or rules it out; a detail the "
-        "evidence does not mention is not a reason for No."
+        "Answer: a one-word verdict followed by one short reason taken from the evidence. "
+        "The verdict is the first word and must be one of a positive/negative pair: "
+        "Yes/No, True/False, Correct/Incorrect, Supported/Refuted or Entailed/Contradicted. "
+        "Use Yes/No unless the question itself is phrased as a statement to verify "
+        "(then use True/False) or names another pair. "
+        "Treat the question as a claim (e.g. \"Does the program cover X?\" = \"the program covers X\"). "
+        "Give the positive verdict if the evidence states or clearly implies that claim. "
+        "Give the negative verdict only if the evidence explicitly contradicts the claim or rules it out "
+        "(e.g. it says X is excluded, not eligible, not allowed, or gives a limit the case exceeds). "
+        "If the evidence is silent on the claim, or does not mention a detail the question adds "
+        "(a location, customer type, date, amount), that is not a contradiction: do not give the "
+        "negative verdict for that reason, and base the answer on the part of the claim the "
+        "evidence does address."
     ),
     DESCRIPTION: (
         "Answer: 1–3 sentences that directly answer the question with the specific facts "

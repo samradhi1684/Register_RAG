@@ -15,7 +15,7 @@ from registerrag.config import Config
 from registerrag.llm_client import call_llm
 from registerrag.models import EvidenceUnit, ProofCertificate, RegisterEntry, Requirement
 from registerrag.pipeline.answer_kind import (
-    ANSWER_FORMAT, BOOLEAN, DESCRIPTION, FACT, classify, votes as kind_votes,
+    ANSWER_FORMAT, BOOLEAN, DESCRIPTION, FACT, LEAD_VERDICT, classify, votes as kind_votes,
 )
 
 logger = logging.getLogger(__name__)
@@ -957,7 +957,7 @@ def _extract_answer(text: str, kind: str = FACT) -> str:
         tail = text[matches[-1].end():] if matches else text
         tail = " ".join(tail.split()).strip().strip('"').strip()
         if kind == BOOLEAN:
-            m = _LEAD_YN.match(tail)
+            m = LEAD_VERDICT.match(tail)
             return m.group(1).capitalize() if m else _clean(tail)
         return tail
     matches = list(_ANSWER_MARKER_RE.finditer(text))
