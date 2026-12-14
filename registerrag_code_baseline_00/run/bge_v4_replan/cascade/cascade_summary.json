@@ -1,0 +1,286 @@
+{
+ "run": "runs\\musique100_balanced\\bge_v4_replan\\eval",
+ "top_m": 10,
+ "all": {
+  "n": 100,
+  "em": 0.36,
+  "precision": 0.4601,
+  "recall": 0.4703,
+  "f1": 0.4556,
+  "cascade_4stage": {
+   "retrieval": {
+    "fail": 25,
+    "of": 100,
+    "rate": 0.25,
+    "em1_despite": 3
+   },
+   "reranking": {
+    "fail": 15,
+    "of": 75,
+    "rate": 0.2,
+    "em1_despite": 5
+   },
+   "selection": {
+    "fail": 29,
+    "of": 60,
+    "rate": 0.4833,
+    "em1_despite": 8
+   },
+   "generation": {
+    "fail": 11,
+    "of": 31,
+    "rate": 0.3548
+   },
+   "correct_all_stages": {
+    "n": 20,
+    "of": 100,
+    "rate": 0.2
+   }
+  },
+  "cascade_3stage_norm": {
+   "retrieval": {
+    "fail": 25,
+    "of": 100,
+    "rate": 0.25
+   },
+   "reranking": {
+    "fail": 44,
+    "of": 75,
+    "rate": 0.5867
+   },
+   "generation": {
+    "fail": 11,
+    "of": 31,
+    "rate": 0.3548
+   }
+  },
+  "gold_passage_recall": {
+   "retrieved_topk": 0.8992,
+   "reranked_topm": 0.8334,
+   "context": 0.6717
+  },
+  "mean_units": {
+   "retrieved": 72.53,
+   "reranked": 23.61,
+   "context": 3.95
+  },
+  "gold_in_context_but_not_in_topm": 5,
+  "cost": {
+   "llm_requests": 18.0,
+   "total_tokens": 6678.44,
+   "latency_s": 13.6627
+  }
+ },
+ "by_hops": {
+  "2": {
+   "n": 34,
+   "em": 0.5588,
+   "precision": 0.6311,
+   "recall": 0.6299,
+   "f1": 0.6265,
+   "cascade_4stage": {
+    "retrieval": {
+     "fail": 5,
+     "of": 34,
+     "rate": 0.1471,
+     "em1_despite": 1
+    },
+    "reranking": {
+     "fail": 1,
+     "of": 29,
+     "rate": 0.0345,
+     "em1_despite": 0
+    },
+    "selection": {
+     "fail": 8,
+     "of": 28,
+     "rate": 0.2857,
+     "em1_despite": 4
+    },
+    "generation": {
+     "fail": 6,
+     "of": 20,
+     "rate": 0.3
+    },
+    "correct_all_stages": {
+     "n": 14,
+     "of": 34,
+     "rate": 0.4118
+    }
+   },
+   "cascade_3stage_norm": {
+    "retrieval": {
+     "fail": 5,
+     "of": 34,
+     "rate": 0.1471
+    },
+    "reranking": {
+     "fail": 9,
+     "of": 29,
+     "rate": 0.3103
+    },
+    "generation": {
+     "fail": 6,
+     "of": 20,
+     "rate": 0.3
+    }
+   },
+   "gold_passage_recall": {
+    "retrieved_topk": 0.9118,
+    "reranked_topm": 0.8971,
+    "context": 0.7353
+   },
+   "mean_units": {
+    "retrieved": 56.6471,
+    "reranked": 17.7059,
+    "context": 2.5588
+   },
+   "gold_in_context_but_not_in_topm": 1,
+   "cost": {
+    "llm_requests": 10.4706,
+    "total_tokens": 3911.0294,
+    "latency_s": 10.518
+   }
+  },
+  "3": {
+   "n": 33,
+   "em": 0.2424,
+   "precision": 0.3324,
+   "recall": 0.3914,
+   "f1": 0.3403,
+   "cascade_4stage": {
+    "retrieval": {
+     "fail": 5,
+     "of": 33,
+     "rate": 0.1515,
+     "em1_despite": 0
+    },
+    "reranking": {
+     "fail": 7,
+     "of": 28,
+     "rate": 0.25,
+     "em1_despite": 1
+    },
+    "selection": {
+     "fail": 11,
+     "of": 21,
+     "rate": 0.5238,
+     "em1_despite": 1
+    },
+    "generation": {
+     "fail": 4,
+     "of": 10,
+     "rate": 0.4
+    },
+    "correct_all_stages": {
+     "n": 6,
+     "of": 33,
+     "rate": 0.1818
+    }
+   },
+   "cascade_3stage_norm": {
+    "retrieval": {
+     "fail": 5,
+     "of": 33,
+     "rate": 0.1515
+    },
+    "reranking": {
+     "fail": 18,
+     "of": 28,
+     "rate": 0.6429
+    },
+    "generation": {
+     "fail": 4,
+     "of": 10,
+     "rate": 0.4
+    }
+   },
+   "gold_passage_recall": {
+    "retrieved_topk": 0.9293,
+    "reranked_topm": 0.8587,
+    "context": 0.7173
+   },
+   "mean_units": {
+    "retrieved": 74.6061,
+    "reranked": 24.2424,
+    "context": 4.7879
+   },
+   "gold_in_context_but_not_in_topm": 2,
+   "cost": {
+    "llm_requests": 17.8788,
+    "total_tokens": 6982.4242,
+    "latency_s": 14.7263
+   }
+  },
+  "4": {
+   "n": 33,
+   "em": 0.2727,
+   "precision": 0.4116,
+   "recall": 0.3848,
+   "f1": 0.3949,
+   "cascade_4stage": {
+    "retrieval": {
+     "fail": 15,
+     "of": 33,
+     "rate": 0.4545,
+     "em1_despite": 2
+    },
+    "reranking": {
+     "fail": 7,
+     "of": 18,
+     "rate": 0.3889,
+     "em1_despite": 4
+    },
+    "selection": {
+     "fail": 10,
+     "of": 11,
+     "rate": 0.9091,
+     "em1_despite": 3
+    },
+    "generation": {
+     "fail": 1,
+     "of": 1,
+     "rate": 1.0
+    },
+    "correct_all_stages": {
+     "n": 0,
+     "of": 33,
+     "rate": 0.0
+    }
+   },
+   "cascade_3stage_norm": {
+    "retrieval": {
+     "fail": 15,
+     "of": 33,
+     "rate": 0.4545
+    },
+    "reranking": {
+     "fail": 17,
+     "of": 18,
+     "rate": 0.9444
+    },
+    "generation": {
+     "fail": 1,
+     "of": 1,
+     "rate": 1.0
+    }
+   },
+   "gold_passage_recall": {
+    "retrieved_topk": 0.8561,
+    "reranked_topm": 0.7424,
+    "context": 0.5606
+   },
+   "mean_units": {
+    "retrieved": 86.8182,
+    "reranked": 29.0606,
+    "context": 4.5455
+   },
+   "gold_in_context_but_not_in_topm": 2,
+   "cost": {
+    "llm_requests": 25.8788,
+    "total_tokens": 9225.7273,
+    "latency_s": 15.8391
+   }
+  }
+ }
+}
